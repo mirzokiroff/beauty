@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0f0e0e;
+  --foreground: #f5f0eb;
+  --gold: #c9a84c;
+  --gold-light: #e8c66d;
+  --rose: #e8a0b4;
+  --card: #1a1918;
+  --border: #2d2926;
+  --muted: #888680;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-gold: var(--gold);
+  --color-rose: var(--rose);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', system-ui, sans-serif;
+  margin: 0;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--background); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+.gradient-text {
+  background: linear-gradient(135deg, #c9a84c 0%, #e8a0b4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(201, 168, 76, 0.15);
+}
+
+.gold-glow {
+  box-shadow: 0 0 30px rgba(201, 168, 76, 0.25);
+}
+
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up { animation: fadeInUp 0.6s ease both; }
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, #1a1918 25%, #2d2926 50%, #1a1918 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
